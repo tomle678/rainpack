@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Schedule – RAINPACK</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#6b7280;--line:#e5e7eb;--wk:#f1f2f4;--crit:#d93a3a;--non:#4472d9;--sum:#2f3542;--ms:#e8a317;--link:#9aa0ab;--linkc:#d93a3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171c;--fg:#eceef2;--mut:#9aa1ad;--line:#2a2e37;--wk:#1d2027;--sum:#c3c9d6;--link:#6c7380;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171c;--fg:#eceef2;--mut:#9aa1ad;--line:#2a2e37;--wk:#1d2027;--sum:#c3c9d6;--link:#6c7380;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mut);margin-bottom:12px}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px}
+.lg i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.lg i.d{width:9px;height:9px;transform:rotate(45deg);border-radius:1px}
+select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.wrap{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:100%}
+.left{flex:0 0 290px;border-right:1px solid var(--line);background:var(--bg)}
+.right{flex:1;overflow-x:auto;position:relative}
+.lrow{box-sizing:border-box;height:26px;line-height:25px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--line)}
+.lrow.s{font-weight:600;cursor:pointer}
+.lrow.t{padding-left:22px}
+.lhead{box-sizing:border-box;height:44px;border-bottom:1px solid var(--line)}
+#cv{position:relative}
+.mh,.dh{position:absolute;font-size:11px;color:var(--mut)}
+.mh{top:4px;font-weight:600;color:var(--fg)}
+.dh{top:26px;width:22px;text-align:center;font-size:10px}
+.wk{position:absolute;top:0;bottom:0;background:var(--wk)}
+.gl{position:absolute;left:0;height:1px;background:var(--line)}
+.b{position:absolute;height:14px;border-radius:3px}
+.b.c{background:var(--crit)}.b.n{background:var(--non)}
+.b.s{height:6px;background:var(--sum);border-radius:1px}
+.ms{position:absolute;width:12px;height:12px;transform:rotate(45deg);background:var(--ms)}
+.lab{position:absolute;font-size:11px;color:var(--mut);white-space:nowrap}
+svg{position:absolute;left:0;top:0;pointer-events:none}
+h2{font-size:16px;margin:24px 0 10px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+#tb{border-collapse:collapse;width:100%;min-width:720px}
+#tb th,#tb td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+#tb th{background:var(--wk);font-weight:600}
+#tb tr.sr td{background:var(--wk);color:var(--mut);font-weight:600}
+#tb td.cr{color:var(--crit);font-weight:600}
+#tb tr:last-child td{border-bottom:0}
+.note{color:var(--mut);margin-top:10px;font-size:12px}
+</style>
+</head>
+<body>
+<h1>Project Schedule – RAINPACK</h1>
+<div class="sub">Team project QLDA · 19/10/2026 – 17/12/2026 · 22 activities, 11 milestones · critical path = float 0d</div>
+<div class="bar">
+<span class="lg"><i style="background:var(--crit)"></i>Critical</span>
+<span class="lg"><i style="background:var(--non)"></i>Non-critical</span>
+<span class="lg"><i style="background:var(--sum)"></i>Summary</span>
+<span class="lg"><i class="d" style="background:var(--ms)"></i>Milestone</span>
+<label>Links: <select id="lk"><option value="all">All links</option><option value="crit">Critical only</option><option value="none">None</option></select></label>
+<span style="color:var(--mut)">Bấm tên summary để thu gọn/mở rộng</span>
+</div>
+<div class="wrap"><div class="left" id="L"></div><div class="right"><div id="cv"></div></div></div>
+<div class="note">Màu đỏ: float 0d (critical). Xanh: có float (Activity 6, 19, 21 – float 3d). Cột tuần: nền xám = T7/CN.</div>
+<h2>Activity list & attributes</h2>
+<div class="tw"><table id="tb"></table></div>
+<script>
+const M={Oct:-19,Nov:12,Dec:42};const D=(m,d)=>M[m]+d;
+const G=[
+{n:"1 Initiating & Planning",k:[
+{id:"1",n:"1 Finalize Project Charter and Scope",s:D("Oct",19),f:D("Oct",19),fl:0},
+{id:"M1",n:"M1 Project Kick-off & Scope Signed Off",s:D("Oct",19),m:1},
+{id:"2",n:"2 Develop Work Breakdown Structure",s:D("Oct",20),f:D("Oct",22),fl:0},
+{id:"3",n:"3 Prepare Budget Plan",s:D("Oct",23),f:D("Oct",24),fl:0},
+{id:"4",n:"4 Develop Project Schedule and Resource Plan",s:D("Oct",23),f:D("Oct",25),fl:0},
+{id:"5",n:"5 Review and approve project plan",s:D("Oct",26),f:D("Oct",26),fl:0},
+{id:"M2",n:"M2 WBS & Budget Plan Approved",s:D("Oct",26),m:1}]},
+{n:"2 User Research & Requirements",k:[
+{id:"6",n:"6 Conduct User need Research",s:D("Nov",10),f:D("Nov",16),fl:3},
+{id:"7",n:"7 Analyze User Need",s:D("Nov",19),f:D("Nov",20),fl:0},
+{id:"8",n:"8 Define Product Requirements",s:D("Nov",21),f:D("Nov",21),fl:0},
+{id:"M3",n:"M3 User Needs Analysis & Specs Finalized",s:D("Nov",21),m:1}]},
+{n:"3 Concept & 3D Design",k:[
+{id:"9",n:"9 Create concept Sketches",s:D("Nov",22),f:D("Nov",22),fl:0},
+{id:"M4",n:"M4 Concept Sketches Approved",s:D("Nov",22),m:1},
+{id:"10",n:"10 Select materials, color, design components",s:D("Nov",23),f:D("Nov",23),fl:0},
+{id:"11",n:"11 Develop 3D Models of the two designs",s:D("Nov",23),f:D("Nov",24),fl:0},
+{id:"12",n:"12 Prepare product visualization package",s:D("Nov",24),f:D("Nov",25),fl:0},
+{id:"M5",n:"M5 3D Models & Visualization Completed",s:D("Nov",25),m:1}]},
+{n:"4 Evaluation & Refinement",k:[
+{id:"13",n:"13 3D design review & users' survey",s:D("Nov",26),f:D("Nov",28),fl:0},
+{id:"14",n:"14 Analyze user feedback and evaluation",s:D("Nov",29),f:D("Nov",29),fl:0},
+{id:"M6",n:"M6 3D Review & User Feedback Completed",s:D("Nov",29),m:1},
+{id:"15",n:"15 Develop prototype improvement plan",s:D("Nov",30),f:D("Nov",30),fl:0},
+{id:"16",n:"16 Revise and refine final 3D design",s:D("Dec",1),f:D("Dec",1),fl:0},
+{id:"M7",n:"M7 Refined Final 3D Design Approved",s:D("Dec",1),m:1}]},
+{n:"5 Promotion",k:[
+{id:"17",n:"17 Prepare promotion's materials & visual",s:D("Dec",2),f:D("Dec",3),fl:0},
+{id:"M8",n:"M8 Promotional Package Released",s:D("Dec",3),m:1}]},
+{n:"6 Closing",k:[
+{id:"18",n:"18 Review project deliverables",s:D("Dec",4),f:D("Dec",4),fl:0},
+{id:"19",n:"19 Prepare final presentation",s:D("Dec",4),f:D("Dec",6),fl:3},
+{id:"M9",n:"M9 Final Deliverables Reviewed",s:D("Dec",6),m:1},
+{id:"20",n:"20 Present project & handover design package",s:D("Dec",10),f:D("Dec",10),fl:0},
+{id:"M10",n:"M10 Final Presentation & Package Handed Over",s:D("Dec",10),m:1},
+{id:"21",n:"21 Compile and finalize project report",s:D("Dec",10),f:D("Dec",13),fl:3,d:3},
+{id:"22",n:"22 Submit final project report",s:D("Dec",17),f:D("Dec",17),fl:0},
+{id:"M11",n:"M11 Final Project Report Submitted",s:D("Dec",17),m:1}]}];
+// [from,to,type]
+const E=[["1","M1"],["1","2"],["2","3"],["2","4"],["3","4","SS"],["3","5"],["4","5"],["5","M2"],["M2","6"],["6","7"],["7","8"],["8","M3"],["M3","9"],["9","M4"],["M4","10"],["M4","11"],["10","11","SS"],["10","12"],["11","12"],["12","M5"],["M5","13"],["13","14"],["14","M6"],["M6","15"],["15","16"],["16","M7"],["M7","17"],["17","M8"],["M8","18"],["M8","19"],["18","19","SS"],["19","M9"],["19","20"],["20","M10"],["M10","21"],["21","22"],["22","M11"]];
+const W=22,R=26,HH=44,N=60,PX=8;
+const mon=[["T10/2026",0,13],["T11/2026",13,30],["T12/2026",43,17]];
+const col=new Set();let by={};
+const isC=t=>!t.m&&t.fl===0;
+function render(){
+const L=document.getElementById("L"),cv=document.getElementById("cv");
+L.innerHTML='<div class="lhead"></div>';cv.innerHTML="";
+const w=N*W+40;cv.style.width=w+"px";
+let rows=[];by={};
+G.forEach((g,gi)=>{
+ const ks=g.k,s=Math.min(...ks.map(x=>x.s)),f=Math.max(...ks.map(x=>x.m?x.s:x.f));
+ rows.push({sum:1,n:g.n,s,f,gi});
+ if(!col.has(gi))ks.forEach(t=>rows.push(t));
+ ks.forEach(t=>by[t.id]=t);
+});
+cv.style.height=(HH+rows.length*R)+"px";
+for(let d=0;d<N;d++){if(d%7>=5){const e=document.createElement("div");e.className="wk";e.style.left=d*W+"px";e.style.width=W+"px";cv.appendChild(e)}
+ const h=document.createElement("div");h.className="dh";h.style.left=d*W+"px";
+ const dt=new Date(2026,9,19+d);h.textContent=dt.getDate();cv.appendChild(h)}
+mon.forEach(m=>{const h=document.createElement("div");h.className="mh";h.style.left=m[1]*W+4+"px";h.textContent=m[0];cv.appendChild(h)});
+rows.forEach((r,i)=>{
+ const y=HH+i*R;
+ const l=document.createElement("div");l.className="lrow "+(r.sum?"s":"t");
+ l.textContent=(r.sum?(col.has(r.gi)?"▸ ":"▾ "):"")+r.n;l.title=r.n;
+ if(r.sum)l.onclick=()=>{col.has(r.gi)?col.delete(r.gi):col.add(r.gi);render()};
+ L.appendChild(l);
+ const g=document.createElement("div");g.className="gl";g.style.top=y+R-1+"px";g.style.width=w+"px";cv.appendChild(g);
+ r.y=y+R/2;
+ if(r.sum){r.x1=r.s*W;r.x2=(r.f+1)*W}
+ else if(r.m){r.x1=r.x2=(r.s+1)*W}
+ else{r.x1=r.s*W;r.x2=(r.f+1)*W}
+ const b=document.createElement("div");
+ if(r.m){b.className="ms";b.style.left=r.x1-6+"px";b.style.top=r.y-6+"px";b.title=r.n+" – "+fmt(r.s)}
+ else{b.className="b "+(r.sum?"s":isC(r)?"c":"n");b.style.left=r.x1+"px";b.style.width=r.x2-r.x1+"px";b.style.top=r.y-(r.sum?3:7)+"px";
+  b.title=r.n+" · "+fmt(r.s)+(r.f!==r.s?" → "+fmt(r.f):"")+(r.fl!=null?" · float "+r.fl+"d":"")}
+ cv.appendChild(b);
+ if(!r.sum&&!r.m){const t=document.createElement("div");t.className="lab";t.style.left=r.x2+5+"px";t.style.top=r.y-8+"px";t.textContent=(r.d||r.f-r.s+1)+"d";cv.appendChild(t)}
+ if(!r.sum)by[r.id]=r;
+});
+const mode=document.getElementById("lk").value;
+const ns="http://www.w3.org/2000/svg";
+const svg=document.createElementNS(ns,"svg");svg.setAttribute("width",w);svg.setAttribute("height",HH+rows.length*R);
+svg.innerHTML='<defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="context-stroke"/></marker></defs>';
+if(mode!=="none")E.forEach(([a,b,t])=>{
+ const A=by[a],B=by[b];if(!A||!A.y||!B||!B.y)return;
+ const crit=isC(by[a])&&isC(by[b])||(A.m&&isC(B))||(B.m&&isC(A))||(A.m&&B.m);
+ const cr=(A.m||A.fl===0)&&(B.m||B.fl===0);
+ if(mode==="crit"&&!cr)return;
+ let x1,x2=B.x1,p;
+ if(B.m){p=[[A.x2,A.y],[B.x1,A.y],[B.x1,B.y-9]]}
+ else if(A.m){const ax=A.x2,k=E.filter(e=>e[0]===a).findIndex(e=>e[1]===b);p=ax+4<=x2?[[ax,A.y+9],[ax,B.y],[x2-1,B.y]]:[[ax,A.y+9],[x2-12-k*6,A.y+9],[x2-12-k*6,B.y],[x2-1,B.y]]}
+ else if(t==="SS"){x1=A.x1;const xm=Math.min(x1,x2)-6;p=[[x1,A.y],[xm,A.y],[xm,B.y],[x2-1,B.y]]}
+ else{x1=A.x2;
+  if(x2>=x1+12){const xm=x1+6;p=[[x1,A.y],[xm,A.y],[xm,B.y],[x2-1,B.y]]}
+  else{const ym=B.y-R/2+1;p=[[x1,A.y],[x1+6,A.y],[x1+6,ym],[x2-8,ym],[x2-8,B.y],[x2-1,B.y]]}}
+ const pl=document.createElementNS(ns,"polyline");
+ pl.setAttribute("points",p.map(q=>q.join(",")).join(" "));pl.setAttribute("fill","none");
+ pl.setAttribute("stroke",cr?"var(--linkc)":"var(--link)");pl.setAttribute("stroke-width","1.2");pl.setAttribute("marker-end","url(#a)");
+ svg.appendChild(pl);
+});
+cv.appendChild(svg);
+}
+function fmt(d){const t=new Date(2026,9,19+d);return t.getDate()+"/"+(t.getMonth()+1)}
+document.getElementById("lk").onchange=render;
+(function(){
+const P={"1":"Start","2":"1FS","3":"2FS","4":"2FS, 3SS","5":"3FS, 4FS","M2":"5FS","6":"M2FS","7":"6FS","8":"7FS","9":"M3FS","10":"M4FS","11":"M4FS, 10SS","12":"10FS, 11FS","13":"M5FS","14":"13FS","15":"M6FS","16":"15FS","17":"M7FS","18":"M8FS","19":"M8FS, 18SS","20":"19FS","21":"M10FS","22":"21FS","M1":"1FS","M3":"8FS","M4":"9FS","M5":"12FS","M6":"14FS","M7":"16FS","M8":"17FS","M9":"19FS","M10":"20FS","M11":"22FS"};
+const MP={M1:"1",M2:"5",M3:"8",M4:"9",M5:"12",M6:"14",M7:"16",M8:"17",M9:"19",M10:"20",M11:"22"};
+const all={};G.forEach(g=>g.k.forEach(t=>all[t.id]=t));
+const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fd=d=>{const t=new Date(2026,9,19+d);return wd[t.getDay()]+" "+String(t.getDate()).padStart(2,"0")+"/"+String(t.getMonth()+1).padStart(2,"0")};
+const fl=v=>v===0?'<td class="cr">0 · critical</td>':'<td>'+v+'d</td>';
+let h="<tr><th>ID</th><th>Activity</th><th>Predecessors</th><th>Duration</th><th>Start</th><th>Finish</th><th>Float</th></tr>";
+G.forEach(g=>{
+ const s=Math.min(...g.k.map(x=>x.s)),f=Math.max(...g.k.map(x=>x.m?x.s:x.f));
+ const i=g.n.indexOf(" ");
+ h+='<tr class="sr"><td>'+g.n.slice(0,i)+'</td><td>'+g.n.slice(i+1)+'</td><td></td><td></td><td>'+fd(s)+'</td><td>'+fd(f)+'</td><td></td></tr>';
+ g.k.forEach(t=>{
+  const nm=t.m?t.n.slice(t.n.indexOf(" ")+1):t.n.slice(t.n.indexOf(" ")+1);
+  const dur=t.m?"◆":(t.d||t.f-t.s+1)+"d";
+  const fv=t.m?all[MP[t.id]].fl:t.fl;
+  h+='<tr><td>'+t.id+'</td><td>'+nm+'</td><td>'+P[t.id]+'</td><td>'+dur+'</td><td>'+(t.m?"":fd(t.s))+'</td><td>'+fd(t.m?t.s:t.f)+'</td>'+fl(fv)+'</tr>';
+ });
+});
+document.getElementById("tb").innerHTML=h;
+})();
+render();
+</script>
+</body>
+</html>
